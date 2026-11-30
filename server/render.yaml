@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: tiktok-order-center-api
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: PORT
+        value: 3001
+      - key: NODE_ENV
+        value: production
+    # Google Credentials는 Render 대시보드에서 직접 설정하세요
+    # 환경 변수 이름: GOOGLE_CREDENTIALS (JSON 문자열)
+

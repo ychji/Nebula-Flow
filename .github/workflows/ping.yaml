@@ -1,0 +1,34 @@
+name: Ping TikTok Order Center API
+
+on:
+  schedule:
+    # 매 5분마다 실행
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Ping API endpoint and log response body
+        run: |
+          echo "Pinging API..."
+
+          RESPONSE_FILE=response.txt
+
+          HTTP_CODE=$(curl -s \
+            -w "%{http_code}" \
+            -o $RESPONSE_FILE \
+            https://your-backend-url.onrender.com/)
+
+          echo "HTTP Status Code: $HTTP_CODE"
+          echo "----- Response Body Start -----"
+          cat $RESPONSE_FILE
+          echo ""
+          echo "----- Response Body End -----"
+
+          if [ "$HTTP_CODE" -ne 200 ]; then
+            echo "Warning: API returned non-200 status"
+            exit 1
+          fi
